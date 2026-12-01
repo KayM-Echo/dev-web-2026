@@ -6,34 +6,29 @@
     <title>The Last of Us — SérieHub</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
-        body { background-color: #090d16 !important; }
-        .banner-slide {
-            min-height: 360px; display: flex; flex-direction: column;
-            justify-content: center; align-items: center; text-align: center; padding: 3rem 1.5rem;
+        body {
+            background-color: #090d16 !important;
         }
-        .slide-1 {
-            background: radial-gradient(circle at top right, rgba(234, 179, 8, 0.28), transparent 60%),
-                        linear-gradient(135deg, #18181b 0%, #090d16 100%);
+        .carousel-item img {
+            height: 440px;
+            object-fit: cover;
+            object-position: center 25%;
+            filter: brightness(0.65);
         }
-        .slide-2 {
-            background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.25), transparent 60%),
-                        linear-gradient(135deg, #0f172a 0%, #090d16 100%);
-        }
-        .slide-3 {
-            background: radial-gradient(circle at bottom right, rgba(34, 197, 94, 0.22), transparent 60%),
-                        linear-gradient(135deg, #052e16 0%, #090d16 100%);
-        }
-        .avatar-elenco {
-            width: 68px; height: 68px; border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            font-weight: 800; font-size: 1.35rem; margin-bottom: 1rem;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        .ator-foto {
+            height: 270px;
+            object-fit: cover;
+            object-position: top center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         }
         .card-hover {
-            transition: transform 0.2s ease, border-color 0.2s ease;
+            transition: transform 0.25s ease, border-color 0.25s ease;
             background-color: #131b2e !important;
         }
-        .card-hover:hover { transform: translateY(-4px); border-color: #eab308 !important; }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            border-color: #eab308 !important;
+        }
     </style>
 </head>
 <body class="text-light">
@@ -41,7 +36,7 @@
     <header class="bg-black bg-opacity-75 border-bottom border-secondary-subtle sticky-top" style="backdrop-filter: blur(10px);">
         <nav class="navbar navbar-expand-lg navbar-dark container py-3" aria-label="Menu principal">
             <a class="navbar-brand fw-bold text-warning fs-4" href="#">SÉRIE<span class="text-light">HUB</span></a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuNavegacao">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuNavegacao" aria-controls="menuNavegacao" aria-expanded="false" aria-label="Alternar navegação">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="menuNavegacao">
@@ -57,6 +52,7 @@
 
     <main class="container my-4">
 
+        <!-- Breadcrumb -->
         <nav aria-label="breadcrumb" class="mb-4">
             <ol class="breadcrumb px-3 py-2 rounded-3 border border-secondary-subtle" style="background-color: #131b2e;">
                 <li class="breadcrumb-item"><a href="../Projeto Final/index.html" class="text-warning text-decoration-none">← Portfólio</a></li>
@@ -65,55 +61,56 @@
             </ol>
         </nav>
 
+        <!-- Carrossel -->
         <section id="destaques" class="mb-5">
-            <div id="carrosselSerie" class="carousel slide shadow-lg rounded-4 overflow-hidden border border-secondary-subtle" data-bs-ride="carousel">
+            <div id="carrosselSerie" class="carousel slide shadow-lg rounded-4 overflow-hidden border border-secondary-subtle" data-bs-ride="carousel" data-bs-interval="4000">
                 <div class="carousel-indicators">
-                    <button type="button" data-bs-target="#carrosselSerie" data-bs-slide-to="0" class="active"></button>
-                    <button type="button" data-bs-target="#carrosselSerie" data-bs-slide-to="1"></button>
-                    <button type="button" data-bs-target="#carrosselSerie" data-bs-slide-to="2"></button>
+                    <button type="button" data-bs-target="#carrosselSerie" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                    <button type="button" data-bs-target="#carrosselSerie" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                    <button type="button" data-bs-target="#carrosselSerie" data-bs-slide-to="2" aria-label="Slide 3"></button>
                 </div>
 
                 <div class="carousel-inner">
                     <div class="carousel-item active">
-                        <div class="banner-slide slide-1">
-                            <span class="badge text-bg-warning mb-3 px-3 py-2">HBO ORIGINAL</span>
-                            <h2 class="display-5 fw-bold text-white mb-3">Uma Jornada Pela Sobrevivência</h2>
-                            <p class="lead text-secondary col-md-8 mx-auto mb-0">
-                                Baseada no aclamado jogo eletrônico da Naughty Dog, a série acompanha Joel e Ellie pelos Estados Unidos pós-apocalípticos.
-                            </p>
+                        <img src="img/banner1.jpg" class="d-block w-100" alt="The Last of Us - Joel e Ellie" onerror="this.src='https://placehold.co/1200x440/18181b/eab308?text=THE+LAST+OF+US'">
+                        <div class="carousel-caption bg-dark bg-opacity-75 rounded-3 p-3">
+                            <span class="badge text-bg-warning mb-2">HBO ORIGINAL</span>
+                            <h2 class="h4 fw-bold text-white">Uma Jornada Pela Sobrevivência</h2>
+                            <p class="mb-0 small text-light">Baseada no aclamado jogo eletrônico da Naughty Dog, acompanha Joel e Ellie pelos EUA pós-apocalípticos.</p>
                         </div>
                     </div>
 
                     <div class="carousel-item">
-                        <div class="banner-slide slide-2">
-                            <span class="badge text-bg-info mb-3 px-3 py-2">ACLAMAÇÃO MUNDIAL</span>
-                            <h2 class="display-5 fw-bold text-white mb-3">Vencedora de 8 Prêmios Emmy</h2>
-                            <p class="lead text-secondary col-md-8 mx-auto mb-0">
-                                Avaliada com 96% de aprovação da crítica no Rotten Tomatoes e nota 8.7/10 no IMDb.
-                            </p>
+                        <img src="img/banner2.jpg" class="d-block w-100" alt="Premiações The Last of Us" onerror="this.src='https://placehold.co/1200x440/0f172a/38bdf8?text=VENCEDORA+DE+8+EMMYS'">
+                        <div class="carousel-caption bg-dark bg-opacity-75 rounded-3 p-3">
+                            <span class="badge text-bg-info mb-2">ACLAMAÇÃO MUNDIAL</span>
+                            <h2 class="h4 fw-bold text-white">Vencedora de 8 Prêmios Emmy</h2>
+                            <p class="mb-0 small text-light">Avaliada com 96% de aprovação no Rotten Tomatoes e nota 8.7/10 no IMDb.</p>
                         </div>
                     </div>
 
                     <div class="carousel-item">
-                        <div class="banner-slide slide-3">
-                            <span class="badge text-bg-success mb-3 px-3 py-2">NOVA TEMPORADA</span>
-                            <h2 class="display-5 fw-bold text-white mb-3">2ª Temporada Confirmada</h2>
-                            <p class="lead text-secondary col-md-8 mx-auto mb-0">
-                                A história continua adaptando os intensos acontecimentos de The Last of Us Part II.
-                            </p>
+                        <img src="img/banner3.jpg" class="d-block w-100" alt="2ª Temporada The Last of Us" onerror="this.src='https://placehold.co/1200x440/052e16/4ade80?text=2%C2%AA+TEMPORADA'">
+                        <div class="carousel-caption bg-dark bg-opacity-75 rounded-3 p-3">
+                            <span class="badge text-bg-success mb-2">NOVA TEMPORADA</span>
+                            <h2 class="h4 fw-bold text-white">2ª Temporada Confirmada</h2>
+                            <p class="mb-0 small text-light">A história continua adaptando os intensos eventos de The Last of Us Part II.</p>
                         </div>
                     </div>
                 </div>
 
                 <button class="carousel-control-prev" type="button" data-bs-target="#carrosselSerie" data-bs-slide="prev">
-                    <span class="carousel-control-prev-icon"></span>
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Anterior</span>
                 </button>
                 <button class="carousel-control-next" type="button" data-bs-target="#carrosselSerie" data-bs-slide="next">
-                    <span class="carousel-control-next-icon"></span>
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Próximo</span>
                 </button>
             </div>
         </section>
 
+        <!-- Sinopse e Ficha Técnica -->
         <section id="sinopse" class="row g-4 mb-5">
             <article class="col-lg-8">
                 <div class="p-4 rounded-4 border border-secondary-subtle h-100" style="background-color: #131b2e;">
@@ -158,14 +155,15 @@
             </aside>
         </section>
 
+        <!-- Elenco Principal -->
         <section id="elenco" class="mb-5">
             <h2 class="h3 fw-bold mb-4 border-start border-warning border-4 ps-3">Elenco Principal</h2>
             <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
                 
                 <div class="col">
-                    <article class="card h-100 border-secondary-subtle shadow-sm card-hover p-3">
+                    <article class="card h-100 border-secondary-subtle shadow-sm card-hover overflow-hidden">
+                        <img src="img/Pedro.jpg" class="card-img-top ator-foto" alt="Pedro Pascal" onerror="this.src='https://ui-avatars.com/api/?name=Pedro+Pascal&background=eab308&color=000&size=400'">
                         <div class="card-body">
-                            <div class="avatar-elenco bg-warning text-dark">PP</div>
                             <span class="badge text-bg-warning mb-2">Protagonista</span>
                             <h3 class="card-title h5 fw-bold">Pedro Pascal</h3>
                             <p class="card-text text-secondary small">Interpreta <strong>Joel Miller</strong>, um sobrevivente marcado pelo passado que recebe a missão de escoltar Ellie.</p>
@@ -174,9 +172,9 @@
                 </div>
 
                 <div class="col">
-                    <article class="card h-100 border-secondary-subtle shadow-sm card-hover p-3">
+                    <article class="card h-100 border-secondary-subtle shadow-sm card-hover overflow-hidden">
+                        <img src="img/Bella.jpg" class="card-img-top ator-foto" alt="Bella Ramsey" onerror="this.src='https://ui-avatars.com/api/?name=Bella+Ramsey&background=eab308&color=000&size=400'">
                         <div class="card-body">
-                            <div class="avatar-elenco bg-warning text-dark">BR</div>
                             <span class="badge text-bg-warning mb-2">Protagonista</span>
                             <h3 class="card-title h5 fw-bold">Bella Ramsey</h3>
                             <p class="card-text text-secondary small">Interpreta <strong>Ellie Williams</strong>, uma jovem de 14 anos que pode ser a chave para a cura da humanidade.</p>
@@ -185,9 +183,9 @@
                 </div>
 
                 <div class="col">
-                    <article class="card h-100 border-secondary-subtle shadow-sm card-hover p-3">
+                    <article class="card h-100 border-secondary-subtle shadow-sm card-hover overflow-hidden">
+                        <img src="img/anna.jpg" class="card-img-top ator-foto" alt="Anna Torv" onerror="this.src='https://ui-avatars.com/api/?name=Anna+Torv&background=475569&color=fff&size=400'">
                         <div class="card-body">
-                            <div class="avatar-elenco bg-secondary text-white">AT</div>
                             <span class="badge text-bg-secondary mb-2">Elenco</span>
                             <h3 class="card-title h5 fw-bold">Anna Torv</h3>
                             <p class="card-text text-secondary small">Interpreta <strong>Tess Servopoulos</strong>, parceira de contrabando de Joel na zona de quarentena de Boston.</p>
@@ -196,9 +194,9 @@
                 </div>
 
                 <div class="col">
-                    <article class="card h-100 border-secondary-subtle shadow-sm card-hover p-3">
+                    <article class="card h-100 border-secondary-subtle shadow-sm card-hover overflow-hidden">
+                        <img src="img/Gabriel.jpg" class="card-img-top ator-foto" alt="Gabriel Luna" onerror="this.src='https://ui-avatars.com/api/?name=Gabriel+Luna&background=475569&color=fff&size=400'">
                         <div class="card-body">
-                            <div class="avatar-elenco bg-secondary text-white">GL</div>
                             <span class="badge text-bg-secondary mb-2">Elenco</span>
                             <h3 class="card-title h5 fw-bold">Gabriel Luna</h3>
                             <p class="card-text text-secondary small">Interpreta <strong>Tommy Miller</strong>, irmão mais novo de Joel e ex-soldado que busca construir uma nova comunidade.</p>
@@ -209,6 +207,7 @@
             </div>
         </section>
 
+        <!-- Episódios em Destaque -->
         <section id="temporadas" class="mb-4">
             <h2 class="h3 fw-bold mb-4 border-start border-warning border-4 ps-3">Episódios em Destaque (1ª Temporada)</h2>
             <div class="row row-cols-1 row-cols-md-3 g-4">
@@ -262,5 +261,17 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const carrosselElement = document.getElementById('carrosselSerie');
+            if (carrosselElement && typeof bootstrap !== 'undefined') {
+                new bootstrap.Carousel(carrosselElement, {
+                    interval: 4000,
+                    ride: 'carousel',
+                    wrap: true
+                });
+            }
+        });
+    </script>
 </body>
 </html>
